@@ -46,6 +46,15 @@ li{display:flex;flex-direction:column}
 li .links{margin-top:auto}
 li h3,li .when,li .song,li .links,li .tag{flex-shrink:0}
 li .icon{flex-shrink:0}
+/* リーダーのアイコンは常に正円 */
+#leaders .icon{width:150px;height:150px;aspect-ratio:auto;min-height:0}
+#leaders .icon img{min-height:0}
+/* スマホではリーダーを1人ずつ表示 */
+@media (max-width:600px){
+  #leaders{grid-template-columns:minmax(0,1fr);gap:20px;max-width:340px;margin:0 auto}
+  #leaders .icon{width:180px;height:180px}
+  #leaders h3{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -76,7 +85,7 @@ const MEMBERS = [
   { name: "ヨミ・フラメル", icon: "yomi.png", x: "https://x.com/yomi_flamel?s=11", iriam: "https://web.iriam.app/s/user/6alYwBKsoR?uuid=d537b1bc", color: "#831b1b", date: "12月26日 DAY1", time: "21:00～", song: "クイーンオブハート", artist: "奏音69" },
   { name: "雲猫 りゃう", icon: "ryau.png", x: "https://x.com/ryau_1122?s=11", iriam: "https://web.iriam.app/s/user/cK32s1EOpO?uuid=351329e9", color: "#407652", date: "12月27日 DAY2", time: "21:00～", song: "デリヘル呼んだら君が来た", artist: "ナナホシ管弦楽団" },
   { name: "一切クラウ", icon: "kurau.png", x: "https://x.com/issai_kurau?s=11&t=cb_-IW3Ti7SEa5Ie8E6deA", iriam: "https://web.iriam.app/s/user/6Wf20RI3lj?uuid=1674d84b", color: "#a62a45", date: "12月28日 DAY3", time: "19:40～", song: "R・I・O・T", artist: "KISHOW from GRANRODEO" },
-  { name: "夢我", icon: "muga.png", x: "https://x.com/muga_stream?s=11", iriam: "https://web.iriam.app/s/user/P9F09f?uuid=939e4667", color: "#bfdfe8", date: "12月30日 DAY4", time: "22:00～", song: "飛翔", artist: "夢我" },
+  { name: "夢我", icon: "muga.png", x: "https://x.com/muga_stream?s=11", iriam: "https://web.iriam.app/s/user/P9F09f?uuid=939e4667", color: "#bfdfe8", date: "12月29日 DAY4", time: "22:00～", song: "飛翔", artist: "夢我" },
 ];
 // ▲ ここまで
 const el=(t,p,c)=>{const e=document.createElement(t);if(c)e.className=c;p.append(e);return e};
